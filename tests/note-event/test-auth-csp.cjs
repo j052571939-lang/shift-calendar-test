@@ -1,4 +1,4 @@
-// V0.5.35 / formal V8.2.2 regression: Google sign-in round 2.
+// V0.5.36 / formal V8.2.3 regression: Google sign-in round 2 + first-sync.
 // V8.2.1 used signInWithRedirect on iOS standalone; user returned signed out
 // ("登入未完成") because getRedirectResult resolved null: authDomain
 // (*.firebaseapp.com) differs from app domain (github.io) and Safari storage
@@ -77,9 +77,9 @@ test('auth: mock popup success flow settles and reports syncing', async () => {}
   assert.ok(msgs.at(-1).includes('已取消')); count++; console.log('PASS mock: popup closed = cancelled');
   test('version: bumped and snapshot identical when present', () => {
     const v = (src.match(/const APP_VERSION='([^']+)'/) || [])[1];
-    assert.ok(['0.5.35', '8.2.2'].includes(v), v);
-    const snap = path.join(root, 'app-v0535.html');
-    if (v === '0.5.35' && fs.existsSync(snap)) assert.equal(fs.readFileSync(snap, 'utf8'), src);
+    assert.ok(['0.5.36', '8.2.3'].includes(v), v);
+    const snap = path.join(root, 'app-v0536.html');
+    if (v === '0.5.36' && fs.existsSync(snap)) assert.equal(fs.readFileSync(snap, 'utf8'), src);
   });
   console.log(`test-auth-csp: ${count} passed`);
 })().catch(e => { console.error(e); process.exit(1) });

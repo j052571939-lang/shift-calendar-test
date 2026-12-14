@@ -86,3 +86,7 @@ writeCloudState使用localStorage補償寫入，儲存永久停用可能使回�
 ## V0.5.35 / 正式 V8.2.2 Google 登入第二輪修正（2026-12-14）
 V8.2.1 iOS standalone 改 signInWithRedirect 後，使用者實測跳回顯示「登入未完成」：pending 旗標存在、getRedirectResult 回 null。根因是 authDomain（*.firebaseapp.com）與 App 網域（github.io）不同，Safari 儲存分割使 redirect 狀態遺失（Firebase redirect best practices 已知限制）。改回全面 signInWithPopup（含 standalone，即 V8.2.1 前在使用者 iPhone 可用的流程）；getRedirectResult 僅保留處理舊 pending，並顯示階段與 redirect-result-null。所有登入錯誤訊息一律附階段與錯誤碼。
 本版實際重跑：既有 125 項（21+43+15+15+11+11+9）＋更新後 test-auth-csp 10 項（含 mock popup 成功/被擋/取消）全過；正式版檔案同測 auth 10 項全過。真實 Google 登入仍需使用者 iPhone 實測。Firebase 規則未發布/修改。
+
+## V0.5.36 / 正式 V8.2.3 首次同步死路修正（2026-12-14）
+正式版首次登入時本機有遷移資料、雲端有舊資料且無同步基準（baseline），舊流程三個按鈕全是死路：手動上傳因無基準停止、手動下載因無基準停止、「檢查差異」只是重跑 checkCloud、不顯示差異。新增首次同步面板：登入後唯讀抓雲端並顯示差異摘要（班表規則、記事/請假加班筆數與日期），使用者選合併兩邊（union，不同日期保留、同日不同或班表規則不同停止）／用本機覆蓋雲端／用雲端覆蓋本機，交易內驗證雲端未被改動才寫入，成功後建立基準。雲端空白自動上傳建立基準、本機空白自動下載、兩邊相同建立基準（既有）。檢查差異錯誤顯示階段+錯誤碼。
+新增 `node tests/note-event/test-first-sync.cjs` 10 項（四種首次同步情境、無基準差異摘要、同日記事/請假衝突、班表規則衝突、事件附帶資料、UI/死路提示）。Firebase 規則未發布/修改，真實登入同步仍需使用者 iPhone 實測。
