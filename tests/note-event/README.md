@@ -82,3 +82,7 @@ writeCloudState使用localStorage補償寫入，儲存永久停用可能使回�
 2. 連續上班區塊跨過日夜切換月份時，舊版以當日月份決定早/夜，區塊中途翻班（例 B 班 2027-06-30 夜班、07-01 誤顯示早班）。修正 `shift()`：以區塊第一天（blockStart）所在月份決定整個區塊班別，下一區塊才用新月份班別；連上 2/3/4 天、早->夜、夜->早、跨年、rotation 0/1/2、無 rotationBase、常日班、手動請假/加班/恢復皆涵蓋。月曆、今天頁、預覽、分享圖、提醒時間共用同一 `shift()/status()`，自動一致。
 新增 `node tests/note-event/test-month-shift.cjs`：21 項（導航 5 + 班別 16，含 2026-2028 全區塊單一班別掃描）。修正前該測試在截圖案例失敗（07-01 daywork），修正後全過。
 本版實際重跑：新 21 + integrated 43 + tabs 15 + appearance 15 + audit 11 + verify-sync 11 + verify-timeout 9 = 125 項通過。Firestore 規則 22 + SDK 4 需 Java 17 模擬器，本機無 Java 未重跑；本次未改同步核心與規則提案，不沿用舊結果充數。原生背景/鎖屏響鈴與上架仍未完成。
+
+## V0.5.35 / 正式 V8.2.2 Google 登入第二輪修正（2026-12-14）
+V8.2.1 iOS standalone 改 signInWithRedirect 後，使用者實測跳回顯示「登入未完成」：pending 旗標存在、getRedirectResult 回 null。根因是 authDomain（*.firebaseapp.com）與 App 網域（github.io）不同，Safari 儲存分割使 redirect 狀態遺失（Firebase redirect best practices 已知限制）。改回全面 signInWithPopup（含 standalone，即 V8.2.1 前在使用者 iPhone 可用的流程）；getRedirectResult 僅保留處理舊 pending，並顯示階段與 redirect-result-null。所有登入錯誤訊息一律附階段與錯誤碼。
+本版實際重跑：既有 125 項（21+43+15+15+11+11+9）＋更新後 test-auth-csp 10 項（含 mock popup 成功/被擋/取消）全過；正式版檔案同測 auth 10 項全過。真實 Google 登入仍需使用者 iPhone 實測。Firebase 規則未發布/修改。
