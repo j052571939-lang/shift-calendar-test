@@ -77,9 +77,9 @@ test('auth: mock popup success flow settles and reports syncing', async () => {}
   assert.ok(msgs.at(-1).includes('已取消')); count++; console.log('PASS mock: popup closed = cancelled');
   test('version: bumped and snapshot identical when present', () => {
     const v = (src.match(/const APP_VERSION='([^']+)'/) || [])[1];
-    assert.ok(['0.5.36', '8.2.3'].includes(v), v);
-    const snap = path.join(root, 'app-v0536.html');
-    if (v === '0.5.36' && fs.existsSync(snap)) assert.equal(fs.readFileSync(snap, 'utf8'), src);
+    assert.ok(['0.5.37', '8.2.4'].includes(v), v);
+    const snap = path.join(root, 'app-v0537.html');
+    if (v === '0.5.37' && fs.existsSync(snap)) assert.equal(fs.readFileSync(snap, 'utf8'), src);
   });
   console.log(`test-auth-csp: ${count} passed`);
 })().catch(e => { console.error(e); process.exit(1) });
